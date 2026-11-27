@@ -8,6 +8,7 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 displayURL = "https://liukrast.net/"
 authors = "${mod_authors}"
+logoFile="${mod_id}.png"
 description = '''${mod_description}'''
 
 [[dependencies."${mod_id}"]]
