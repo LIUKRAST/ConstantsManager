@@ -5,10 +5,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Map;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
@@ -110,5 +113,14 @@ public interface Constants {
      */
     default MutableComponent literal(String text) {
         return Component.literal(text);
+    }
+
+    /**
+     * @return a creative tab builder titled {@code itemGroup.modid} with the given icon; add the items and build it
+     */
+    default CreativeModeTab.Builder createMainTab(Supplier<ItemStack> icon) {
+        return CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+                .title(Component.translatable("itemGroup." + getModId()))
+                .icon(icon);
     }
 }
