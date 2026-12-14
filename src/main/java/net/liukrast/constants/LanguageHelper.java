@@ -12,7 +12,7 @@ import java.util.function.Function;
  * <p>
  * Only Minecraft classes are used, so it works with the language provider of any mod loader:
  * implement it on your provider and route {@link #add(String, String)} to the loader's own method.
- * On NeoForge, {@code LanguageProvider.add(String, String)} already implements it:
+ * On Forge, {@code LanguageProvider.add(String, String)} already implements it:
  * <pre>{@code
  * public class MyLanguageProvider extends LanguageProvider implements LanguageHelper {
  *     public MyLanguageProvider(PackOutput output) { super(output, "my_mod", "en_us"); }
